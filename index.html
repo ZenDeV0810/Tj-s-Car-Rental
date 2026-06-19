@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Tj's Car Rental</title>
+</head>
+<body>
+
+  <header class="plate-header">
+    <div class="plate-header__inner">
+      <p class="plate-header__eyebrow">Quezon City &middot; Self-Drive &amp; With Driver</p>
+      <h1>Tj's Car Rental</h1>
+      <p class="plate-header__tag">Pick a ride, pick your dates, drive off.</p>
+    </div>
+    <div class="road-line" aria-hidden="true"></div>
+  </header>
+
+  <main class="containerAll">
+
+    <section class="containerCars" aria-label="Available cars">
+
+      <div class="fleet-toolbar">
+        <label class="visually-hidden" for="search">Search cars</label>
+        <input id="search" type="text" placeholder="Search by model&hellip;" autocomplete="off">
+
+        <label class="visually-hidden" for="sort">Sort cars</label>
+        <select id="sort">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="fleet-grid" id="fleetGrid">
+
+        <article class="car" data-name="Toyota Wigo" data-price="2000" data-category="Hatchback">
+          <span class="car__tab">Hatchback</span>
+          <img src="Images/wigo.jpg" alt="Toyota Wigo" loading="lazy">
+          <h2>Toyota Wigo</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,000</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Mitsubishi Mirage" data-price="2100" data-category="Sedan">
+          <span class="car__tab">Sedan</span>
+          <img src="Images/mirage.jpg" alt="Mitsubishi Mirage" loading="lazy">
+          <h2>Mitsubishi Mirage</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,100</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Vios" data-price="2200" data-category="Sedan">
+          <span class="car__tab">Sedan</span>
+          <img src="Images/vios.jpg" alt="Toyota Vios" loading="lazy">
+          <h2>Toyota Vios</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,200</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Rush" data-price="2500" data-category="SUV">
+          <span class="car__tab">SUV</span>
+          <img src="Images/rush.jpg" alt="Toyota Rush" loading="lazy">
+          <h2>Toyota Rush</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,500</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Avanza" data-price="2500" data-category="MPV">
+          <span class="car__tab">MPV</span>
+          <img src="Images/avanza.jpeg" alt="Toyota Avanza" loading="lazy">
+          <h2>Toyota Avanza</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,500</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Innova" data-price="2500" data-category="MPV">
+          <span class="car__tab">MPV</span>
+          <img src="Images/innova.png" alt="Toyota Innova" loading="lazy">
+          <h2>Toyota Innova</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,500</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Xpander" data-price="2600" data-category="MPV">
+          <span class="car__tab">MPV</span>
+          <img src="Images/xpander.jpg" alt="Toyota Xpander" loading="lazy">
+          <h2>Toyota Xpander</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,600</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Xpander Cross" data-price="2700" data-category="MPV">
+          <span class="car__tab">MPV</span>
+          <img src="Images/xpandercross.jpg" alt="Toyota Xpander Cross" loading="lazy">
+          <h2>Toyota Xpander Cross</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">2,700</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+        <article class="car" data-name="Toyota Hiace" data-price="3500" data-category="Van">
+          <span class="car__tab">Van</span>
+          <img src="Images/hiace.jpg" alt="Toyota Hiace" loading="lazy">
+          <h2>Toyota Hiace</h2>
+          <p class="car__price"><span>From</span>&#8369;<span class="price-num">3,500</span><span>/day</span></p>
+          <button type="button" class="rent-btn">Rent this car</button>
+        </article>
+
+      </div>
+
+      <p class="fleet-empty" id="fleetEmpty" hidden>No cars match &ldquo;<span id="fleetEmptyQuery"></span>&rdquo;.</p>
+
+    </section>
+
+    <aside class="containerReceipt" aria-label="Booking ticket">
+      <div class="ticket">
+        <div class="ticket__stub" id="ticketStub">
+          <svg class="ticket__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 38l4-14a6 6 0 0 1 5.8-4.3h28.4A6 6 0 0 1 52 23.7l4 14M8 38h48v10a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-2H16v2a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V38z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="18" cy="42" r="3" fill="currentColor"/>
+            <circle cx="46" cy="42" r="3" fill="currentColor"/>
+          </svg>
+          <h2>Pick a car to start</h2>
+          <p>Your booking ticket will appear here.</p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>

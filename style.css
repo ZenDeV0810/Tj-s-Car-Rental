@@ -1,0 +1,496 @@
+/* =====================================================
+   Tj's Car Rental — design tokens
+   Asphalt #1B2430 · Road Yellow #F4C430 · Paper #F7F3E8
+   Brake Red #C8362C · Plate Green #2F5233 · Steel #6B7280
+   Display: Oswald · Body: Inter · Numbers: JetBrains Mono
+===================================================== */
+
+:root{
+  --asphalt: #1B2430;
+  --asphalt-light: #2A3645;
+  --road-yellow: #F4C430;
+  --paper: #F7F3E8;
+  --paper-dim: #ECE6D6;
+  --brake-red: #C8362C;
+  --brake-red-dark: #A82C24;
+  --plate-green: #2F5233;
+  --steel: #6B7280;
+  --ink: #1B2430;
+
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', Arial, Helvetica, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --radius-card: 10px;
+  --shadow-card: 6px 6px 0 rgba(27,36,48,0.12);
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: var(--paper-dim);
+  font-family: var(--font-body);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.visually-hidden{
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Header ---------- */
+.plate-header{
+  background-color: var(--asphalt);
+  color: var(--paper);
+  position: relative;
+  padding: 2.25rem 1rem 2.5rem;
+}
+.plate-header__inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+.plate-header__eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--road-yellow);
+  margin-bottom: 0.6rem;
+}
+.plate-header h1{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.plate-header__tag{
+  margin-top: 0.5rem;
+  color: rgba(247,243,232,0.7);
+  font-size: 1rem;
+}
+.road-line{
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--road-yellow) 0 28px,
+    transparent 28px 48px
+  );
+}
+
+/* ---------- Layout ---------- */
+.containerAll{
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* ---------- Fleet toolbar ---------- */
+.containerCars{
+  width: 62%;
+}
+.fleet-toolbar{
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.fleet-toolbar input,
+.fleet-toolbar select{
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 2px solid var(--asphalt);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.fleet-toolbar input{
+  flex: 1;
+}
+.fleet-toolbar input:focus,
+.fleet-toolbar select:focus{
+  outline: 3px solid var(--road-yellow);
+  outline-offset: 1px;
+}
+.fleet-empty{
+  text-align: center;
+  color: var(--steel);
+  padding: 2rem 0;
+  font-style: italic;
+}
+
+/* ---------- Fleet grid / car cards ---------- */
+.fleet-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.car{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--paper);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--asphalt);
+  box-shadow: var(--shadow-card);
+  padding: 14px 12px 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.car:hover{
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 rgba(27,36,48,0.16);
+}
+.car.is-selected{
+  border-color: var(--plate-green);
+  box-shadow: 6px 6px 0 rgba(47,82,51,0.25);
+}
+.car__tab{
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: var(--asphalt);
+  color: var(--road-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.car img{
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  margin: 10px 0 8px;
+}
+.car h2{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+.car__price{
+  font-family: var(--font-mono);
+  color: var(--plate-green);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 6px 0 12px;
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  justify-content: center;
+}
+.car__price span:first-child,
+.car__price span:last-child{
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--steel);
+  font-size: 0.75rem;
+}
+.car__price .price-num{
+  font-size: 1.15rem;
+}
+
+button.rent-btn{
+  width: 100%;
+  max-width: 160px;
+  padding: 0.55rem 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  background-color: var(--brake-red);
+  color: var(--paper);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--brake-red-dark);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+button.rent-btn:hover{
+  background-color: var(--brake-red-dark);
+}
+button.rent-btn:active{
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--brake-red-dark);
+}
+button.rent-btn:focus-visible{
+  outline: 3px solid var(--road-yellow);
+  outline-offset: 2px;
+}
+
+/* ---------- Booking ticket (signature element) ---------- */
+.containerReceipt{
+  width: 38%;
+  position: sticky;
+  top: 1.5rem;
+}
+.ticket{
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 10px 0 rgba(27,36,48,0.1), 0 14px 24px rgba(27,36,48,0.18);
+  overflow: hidden;
+  border: 2px solid var(--asphalt);
+}
+.ticket__stub{
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--steel);
+}
+.ticket__icon{
+  width: 56px;
+  height: 56px;
+  color: var(--steel);
+  margin-bottom: 1rem;
+}
+.ticket__stub h2{
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-size: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+/* --- ticket once a car is chosen --- */
+.ticket-head{
+  background: var(--asphalt);
+  color: var(--paper);
+  padding: 1.1rem 1.4rem;
+  position: relative;
+}
+.ticket-head__eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--road-yellow);
+}
+.ticket-head h2{
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+.ticket-head img{
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 8px;
+  margin-top: 0.8rem;
+}
+
+.ticket-perf{
+  position: relative;
+  height: 0;
+  border-top: 2px dashed rgba(27,36,48,0.3);
+  margin: 0 1.4rem;
+}
+.ticket-perf::before,
+.ticket-perf::after{
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  background: var(--paper-dim);
+  border-radius: 50%;
+}
+.ticket-perf::before{ left: -29px; }
+.ticket-perf::after{ right: -29px; }
+
+.ticket-body{
+  padding: 1.4rem 1.4rem 1.6rem;
+}
+.ticket-body__rate{
+  font-family: var(--font-mono);
+  color: var(--plate-green);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.field label{
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.field input{
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 2px solid var(--asphalt);
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  background: #fff;
+  color: var(--ink);
+}
+.field input:focus{
+  outline: 3px solid var(--road-yellow);
+  outline-offset: 1px;
+}
+.field-error{
+  font-size: 0.75rem;
+  color: var(--brake-red-dark);
+  min-height: 1em;
+}
+.field-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.ticket-total{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  background: var(--paper-dim);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.4rem 0 1.2rem;
+}
+.ticket-total__label{
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.ticket-total__value{
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--plate-green);
+}
+
+button.confirm-btn{
+  width: 100%;
+  padding: 0.75rem 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  background: var(--plate-green);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1f3823;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+button.confirm-btn:hover{ background: #274a2a; }
+button.confirm-btn:active{
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1f3823;
+}
+button.confirm-btn:focus-visible{
+  outline: 3px solid var(--road-yellow);
+  outline-offset: 2px;
+}
+button.confirm-btn:disabled{
+  background: var(--steel);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+button.cancel-btn{
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.5rem 0;
+  background: none;
+  border: 2px solid var(--asphalt);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--asphalt);
+  cursor: pointer;
+}
+button.cancel-btn:hover{ background: rgba(27,36,48,0.06); }
+
+/* ---------- Confirmation stamp ---------- */
+.confirm-screen{
+  padding: 2.5rem 1.6rem;
+  text-align: center;
+}
+.confirm-stamp{
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1.2rem;
+  border: 4px solid var(--plate-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--plate-green);
+  transform: rotate(-8deg);
+  animation: stamp-in 0.35s ease-out;
+}
+.confirm-stamp svg{ width: 44px; height: 44px; }
+@keyframes stamp-in{
+  from{ transform: rotate(-8deg) scale(1.6); opacity: 0; }
+  to{ transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+.confirm-screen h2{
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.confirm-screen p{
+  color: var(--steel);
+  margin-bottom: 1.4rem;
+  line-height: 1.5;
+}
+.confirm-screen p strong{ color: var(--ink); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px){
+  .containerAll{
+    flex-direction: column;
+  }
+  .containerCars,
+  .containerReceipt{
+    width: 100%;
+  }
+  .containerReceipt{
+    position: static;
+  }
+  .plate-header h1{ font-size: 2.2rem; }
+}
+@media (max-width: 520px){
+  .fleet-grid{ grid-template-columns: 1fr; }
+  .fleet-toolbar{ flex-direction: column; }
+  .field-row{ grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .car, button.rent-btn, button.confirm-btn, .confirm-stamp{
+    transition: none;
+    animation: none;
+  }
+}
